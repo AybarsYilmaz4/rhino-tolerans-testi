@@ -365,10 +365,20 @@ def esc_basildi():
 
 
 class Ilerleme(object):
-    """Durum çubuğunda ilerleme gösterir, Esc'ye basılınca işi keser."""
+    """Komut satırında ve durum çubuğunda ilerleme gösterir, Esc'ye basılınca işi keser."""
 
     def __init__(self, metin, toplam):
         self.metin, self.toplam, self.kes, self.son, self.yer = metin, max(1, int(toplam)), False, 0.0, 0
+        self.ek, self.yazi = "", None      # ek: yüzde yerine yazılacak bilgi
+
+    def _yaz(self, i):
+        Rhino.UI.StatusBar.UpdateProgressMeter(int(i), True)
+        # Rhino durum çubuğundaki göstergeyi dar pencerede çizmiyor; komut satırı her zaman görünür
+        yazi = "%s: %s. Durdurmak için Esc" % (self.metin, self.ek or "%%%d" % (100 * i // self.toplam))
+        if yazi != self.yazi:
+            self.yazi = yazi
+            Rhino.RhinoApp.SetCommandPrompt(yazi)
+        Rhino.RhinoApp.Wait()
 
     def _esc(self, gonderen, e):
         self.kes = True
@@ -377,14 +387,15 @@ class Ilerleme(object):
         Rhino.RhinoApp.EscapeKeyPressed += self._esc
         esc_basildi()                      # önceden basılmış Esc sayılmaz
         Rhino.UI.StatusBar.ShowProgressMeter(0, self.toplam, self.metin, True, True)
+        self.onceki = Rhino.RhinoApp.CommandPrompt
+        self._yaz(0)
         return self
 
     def __call__(self, i):
         if time.time() - self.son > 0.1 or i >= self.toplam:
             self.son = time.time()
-            Rhino.UI.StatusBar.UpdateProgressMeter(min(int(i), self.toplam), True)
             self.kes = esc_basildi() or self.kes
-            Rhino.RhinoApp.Wait()
+            self._yaz(min(i, self.toplam))
         if self.kes:
             t = time.time()
             while os.name == "nt" and ctypes.windll.user32.GetAsyncKeyState(27) & 0x8000 and time.time() - t < 3:
@@ -395,6 +406,7 @@ class Ilerleme(object):
     def __exit__(self, *_):
         Rhino.RhinoApp.EscapeKeyPressed -= self._esc
         Rhino.UI.StatusBar.HideProgressMeter()
+        Rhino.RhinoApp.SetCommandPrompt(self.onceki)
 
 
 # --- pencere parçaları (Eto). Python 3'te metin kendiliğinden etikete dönüşmez, o yüzden elle çevrilir.

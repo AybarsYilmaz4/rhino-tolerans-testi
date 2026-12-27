@@ -59,7 +59,7 @@ Hata aralıkları başlangıç değerleridir. Kendi yazıcınla deneme parçası
 
 ## Kurulum ve kullanım
 
-Gereken: **Rhino 8** (Windows). Rhino 8'in kendi Python 3'ü kullanılır, ayrıca bir şey kurmak gerekmez.
+Gereken: **Rhino 8** (Windows). Rhino 8'in kendi Python 3'ü kullanılır, ayrıca bir şey kurmak gerekmez. Araç 8.38 sürümünde denendi, daha eski bir 8 sürümün varsa önce Rhino'yu güncelle.
 
 1. Bu depoyu indir: **Code → Download ZIP**, sonra bir klasöre çıkar.
 2. Rhino'nun komut satırına bir kez şunu yaz (yolu kendi klasörüne göre düzelt):
