@@ -1,0 +1,10 @@
+# Aracın yazdığı raporlar
+*_tolerans_raporu.*
+
+# Rhino yedekleri
+*.3dmbak
+*.rhl
+
+# Python
+__pycache__/
+*.pyc

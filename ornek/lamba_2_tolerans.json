@@ -1,0 +1,138 @@
+{
+ "olcek_hatasi": 0.002,
+ "stl_toleransi": 0.01,
+ "takim": 100000,
+ "gecmeler": {
+  "Kol tutucu ← Direk": {
+   "delik_hatasi": [
+    -0.3,
+    0.1
+   ],
+   "mil_hatasi": [
+    -0.1,
+    0.1
+   ],
+   "en_az": 0.0,
+   "en_cok": null,
+   "say": true
+  },
+  "Bilezik ← Direk": {
+   "delik_hatasi": [
+    -0.3,
+    0.1
+   ],
+   "mil_hatasi": [
+    -0.1,
+    0.1
+   ],
+   "en_az": 0.0,
+   "en_cok": null,
+   "say": true
+  },
+  "Taban ← Direk": {
+   "delik_hatasi": [
+    0.0,
+    0.1
+   ],
+   "mil_hatasi": [
+    -0.1,
+    0.1
+   ],
+   "en_az": 0.0,
+   "en_cok": null,
+   "say": true
+  },
+  "Kol tutucu ← Pim": {
+   "delik_hatasi": [
+    -0.3,
+    0.1
+   ],
+   "mil_hatasi": [
+    -0.03,
+    0.03
+   ],
+   "en_az": 0.0,
+   "en_cok": null,
+   "say": true
+  },
+  "Kol ← Pim": {
+   "delik_hatasi": [
+    -0.3,
+    0.1
+   ],
+   "mil_hatasi": [
+    -0.03,
+    0.03
+   ],
+   "en_az": 0.0,
+   "en_cok": null,
+   "say": true
+  },
+  "Kol ← Cıvata": {
+   "delik_hatasi": [
+    -0.3,
+    0.1
+   ],
+   "mil_hatasi": [
+    -0.03,
+    0.03
+   ],
+   "en_az": 0.0,
+   "en_cok": null,
+   "say": true
+  },
+  "Başlık ← Cıvata": {
+   "delik_hatasi": [
+    -0.3,
+    0.1
+   ],
+   "mil_hatasi": [
+    -0.03,
+    0.03
+   ],
+   "en_az": 0.0,
+   "en_cok": null,
+   "say": true
+  },
+  "Segman ← Pim": {
+   "delik_hatasi": [
+    -0.3,
+    0.1
+   ],
+   "mil_hatasi": [
+    -0.03,
+    0.03
+   ],
+   "en_az": 0.0,
+   "en_cok": null,
+   "say": false
+  },
+  "Somun ← Cıvata": {
+   "delik_hatasi": [
+    -0.3,
+    0.1
+   ],
+   "mil_hatasi": [
+    -0.03,
+    0.03
+   ],
+   "en_az": 0.0,
+   "en_cok": null,
+   "say": false
+  },
+  "Bilezik ← Tespit vidası": {
+   "delik_hatasi": [
+    -0.3,
+    0.1
+   ],
+   "mil_hatasi": [
+    -0.03,
+    0.03
+   ],
+   "en_az": 0.0,
+   "en_cok": null,
+   "say": false
+  }
+ },
+ "elle": []
+}
